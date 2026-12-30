@@ -1,201 +1,342 @@
+# CountryData.Standard documentation
 
+This page describes every method and class in the package. To install the package and see what it contains, start with the [README](../README.md).
 
-## CountryData.Standard Documentation
+## Methods
 
+Select a method to go to its description.
 
-CountryData.Standard is a comprehensive library designed to provide seamless access to global country data for .NET applications. This robust package includes information such as:
+### CountryHelper methods
 
-- Country Names
-- Regional Data
-- National Flags
-- Country Phone Codes
+| Name | Description |
+| --- | --- |
+| [GetCountries()](#getcountries) | Gets the names of all countries. |
+| [GetCountryByCode(String)](#getcountrybycode) | Gets the country with the specified short code, or `null` if there is no match. |
+| [GetCountryByCurrencyCode(String)](#getcountrybycurrencycode) | Gets the countries that use the specified currency code. |
+| [GetCountryByPhoneCode(String)](#getcountrybyphonecode) | Gets the countries that use the specified phone code. |
+| [GetCountryData()](#getcountrydata) | Gets all data for every country. |
+| [GetCountryEmojiFlag(String)](#getcountryemojiflag) | Gets the flag, as an emoji, for the specified short code. |
+| [GetCurrencyCodesByCountryCode(String)](#getcurrencycodesbycountrycode) | Gets the currencies of the country with the specified short code. |
+| [GetPhoneCodeByCountryShortCode(String)](#getphonecodebycountryshortcode) | Gets the phone code of the country with the specified short code, or `null` if there is no match. |
+| [GetRegionByCountryCode(String)](#getregionbycountrycode) | Gets the regions of the country with the specified short code. |
 
-Our aim is to simplify the process of integrating global data into your applications, making it an ideal tool for developers who require international data. 
+### CountryExtensions methods
 
-## Getting Started with CountryData.Standard
+| Name | Description |
+| --- | --- |
+| [GetCountryCode(String)](#getcountrycode) | Gets the short code of the country with the specified name, or `null` if there is no match. |
 
-Integrating CountryData.Standard into your project is a straightforward process. You can add it to your application using either NuGet Package Manager or the .NET CLI.
+## CountryHelper
 
-### Using NuGet Package Manager
+Provides methods to get country data, regions, flags, phone codes and currencies. It loads all the data when it is created, so create one and reuse it. The examples on this page use this `helper`:
 
-In the Package Manager Console, execute the following command:
-
-```shell
-Install-Package CountryData.Standard
-```
-
-###  Using .NET CLI
-
-Alternatively, you can use the .NET CLI. Run the following command in your terminal:
-
-```shell
-dotnet add package CountryData.Standard
-```
-
-These commands will download and install the latest stable version of CountryData.Standard, allowing you to access a wealth of global country data right in your .NET applications.
-
-
-#### Initializing CountryHelper
-
-To start using CountryData.Standard, you need to create an instance of the `CountryHelper` class. This object will provide you with access to all the country data available in the library. The `CountryHelper` class is responsible for fetching and managing country data, making it easy for you to retrieve the information you need.
-
-To initialize the `CountryHelper` object, simply create a new instance of the class:
 ```csharp
+using CountryData.Standard;
+
 var helper = new CountryHelper();
 ```
-This object will serve as your gateway to the vast array of country data available in the library.
 
+> [!IMPORTANT]
+> Country and currency codes are case-sensitive: use `GH`, not `gh`. Phone codes need the plus sign: `+233`, not `233`.
 
-### Sample Code 
+### GetCountries
 
-If you to see how to use the library in a console application, web API, or other types of projects, please refer to the [Sample Code](../sample//README.md) section below.
-
-
-
-### GetCountryData() Method
-
-The `GetCountryData()` method is a powerful tool that provides comprehensive data for all countries. It returns an `IEnumerable<Country>`, a collection containing detailed information about each country. This method is particularly useful for applications that require a complete set of global country data.
-
-Here's the method signature in C#:
+Gets the names of all countries. Use it to fill a drop-down list.
 
 ```csharp
-IEnumerable<Country> GetCountryData();
+public IEnumerable<string> GetCountries();
 ```
 
-Each `Country` object in the returned `IEnumerable<Country>` includes the following properties:
+**Returns**
 
-- `CountryName`: The full name of the country.
-- `CountryShortCode`: The ISO 3166-1 alpha-2 country code.
-- `Region`: The region in which the country is located.
-- `CountryFlag`: The  flag of the country.
-- `PhoneCode`: The international dialing code for the country.
+The names of all countries.
 
-
-
-### GetCountries() Method
-
-The `GetCountries()` method is designed to fetch a comprehensive list of all countries. It returns an `IEnumerable<string>`, which includes the names of all countries available in the library. This makes it easy to iterate over the list and utilize the country names within your application.
-
-Here's the method signature in C#:
+**Example**
 
 ```csharp
-IEnumerable<string> GetCountries();
+foreach (var name in helper.GetCountries())
+{
+    Console.WriteLine(name);
+}
 ```
 
-The returned `IEnumerable<string>` contains:
-- Country Name
+### GetCountryByCode
 
-
-
-### GetCountryByCode (string  shortCode)
-
-The `GetCountryByCode()` method is designed to fetch detailed data for a specific country using its `ISO 3166-1 alpha-2 code. This method returns a `Country` object, providing a wealth of information about the country, including its name, region, flag, and phone code.
-
-Here's the method signature in C#:
+Gets the country with the specified short code, or `null` if there is no match. Returns one `Country`, with its name, phone code, flag, currencies and regions.
 
 ```csharp
-Country GetCountryByCode(string shortCode);
+public Country GetCountryByCode(string shortCode);
 ```
 
-This method is particularly useful when you need detailed information about a specific country. Simply pass the country's ISO code as a string argument, and the method will return a `Country` object filled with relevant data.
+**Parameters**
 
+| Name | Type | Description |
+| --- | --- | --- |
+| `shortCode` | String | The ISO 3166-1 two-letter code, in capitals. |
 
+**Returns**
 
-### GetRegionByCountryCode(string shortCode)
+The country, or `null` if there is no match.
 
-The `GetRegionByCountryCode()` method is designed to fetch a list of regions within a specific country, using the country's ISO 3166-1 alpha-2 code. This method returns a `List<Region>`, with each `Region` object representing a distinct region within the specified country.
-
-Here's the method signature in C#:
+**Example**
 
 ```csharp
-List<Region> GetRegionByCountryCode(string shortCode);
+var ghana = helper.GetCountryByCode("GH");
+
+Console.WriteLine(ghana.CountryName); // Ghana
+Console.WriteLine(ghana.PhoneCode);   // +233
 ```
 
-This method is particularly useful for applications that need to display or analyze regional data within a specific country. Simply pass the country's ISO code as a string argument, and the method will return a list of `Region` objects, each containing the name of a region within the country.
+### GetCountryByCurrencyCode
 
-
-
-
-### GetCountryEmojiFlag (string shortCode)
-
-The `GetCountryEmojiFlag ()` method is designed to fetch the  flag of a specific country using its ISO 3166-1 alpha-2 code. This method provides a simple and effective way to visually represent countries in your application.
-
-Here's the method signature in C#:
+Gets the countries that use the specified currency code. The result is empty if no country uses the currency.
 
 ```csharp
-string GetCountryFlag (string shortCode);
+public IEnumerable<Country> GetCountryByCurrencyCode(string currencyCode);
 ```
 
-This method returns the em flag of the country corresponding to the provided ISO code. It's particularly useful when you need to display a country's flag in a user interface or in text-based communication.
+**Parameters**
 
-The returned string contains:
-- `Country Flag`: The emoji representation of the country's flag.
+| Name | Type | Description |
+| --- | --- | --- |
+| `currencyCode` | String | The ISO 4217 currency code, in capitals. |
 
+**Returns**
 
+The countries that use the currency. Empty if there is no match.
 
-### GetPhoneCodeByCountryShortCode(string shortCode)
-
-The `GetPhoneCodeByCountryShortCode()` method is designed to fetch the international dialing code (phone code) for a specific country using its ISO 3166-1 alpha-2 code. This method is particularly useful when you need to display or use the phone code of a specific country in your application.
-
-Here's the method signature in C#:
+**Example**
 
 ```csharp
-string GetPhoneCodeByCountryShortCode(string shortCode);
+foreach (var country in helper.GetCountryByCurrencyCode("EUR"))
+{
+    Console.WriteLine(country.CountryName);
+}
 ```
 
-Simply pass the country's ISO code as a string argument, and the method will return a string containing the country's international dialing code.
+### GetCountryByPhoneCode
 
-
-### GetCountryByPhoneCode(string phoneCode)
-
-The `GetCountryByPhoneCode()` method is designed to fetch detailed data for a specific country using its international dialing code (phone code). This method returns a `Country` object, providing a wealth of information about the country, including its name, region, flag, and ISO code.
-
-Here's the method signature in C#:
+Gets the countries that use the specified phone code. Some countries share a phone code, so this can return more than one. The result is empty if there is no match.
 
 ```csharp
-Country GetCountryByPhoneCode(string phoneCode);
+public IEnumerable<Country> GetCountryByPhoneCode(string phoneCode);
 ```
 
-This method is particularly useful when you have a phone code and need to retrieve the corresponding country's information. Simply pass the phone code as a string argument, and the method will return a `Country` object filled with relevant data.
+**Parameters**
 
+| Name | Type | Description |
+| --- | --- | --- |
+| `phoneCode` | String | The phone code, including the plus sign. |
 
-### GetCurrencyCodesByCountryCode(string shortCode)
+**Returns**
 
-The `GetCurrencyCodesByCountryCode()` method is designed to fetch the currency codes used in a specific country using its ISO 3166-1 alpha-2 code. This method returns a `List<string>`, with each string representing a distinct currency code used in the specified country.
+The countries that use the phone code. Empty if there is no match.
 
-Here's the method signature in C#:
+**Example**
 
 ```csharp
-
-List<string> GetCurrencyCodesByCountryCode(string shortCode);
+foreach (var country in helper.GetCountryByPhoneCode("+233"))
+{
+    Console.WriteLine(country.CountryName); // Ghana
+}
 ```
 
-This method is particularly useful for applications that need to display or analyze currency data within a specific country. Simply pass the country
+### GetCountryData
 
-### GetCountryByCurrencyCode(string currencyCode)
-
-The `GetCountryByCurrencyCode()` method is designed to fetch detailed data for a specific country using its currency code. This method returns a `Country` object, providing a wealth of information about the country, including its name, region, flag, and ISO code.
-
-Here's the method signature in C#:
+Gets all data for every country. Query it with LINQ when no other method fits.
 
 ```csharp
-
-Country GetCountryByCurrencyCode(string currencyCode);
+public IEnumerable<Country> GetCountryData();
 ```
 
-This method is particularly useful when you have a currency code and need to retrieve the corresponding country's information. Simply pass the currency code as a string argument, and the method will return a `Country` object filled with relevant data.
+**Returns**
 
+Every country with all its data.
 
-###  GetCountryCode(string countryName)
-
-The `GetCountryCode()` method is designed to fetch the ISO 3166-1 alpha-2 code for a specific country using its name. This method returns a string containing the country's ISO code, making it easy to identify countries based on their names.
-
-Here's the method signature in C#:
+**Example**
 
 ```csharp
-
-string GetCountryCode(string countryName);
+var mostRegions = helper.GetCountryData()
+    .OrderByDescending(country => country.Regions.Count)
+    .Take(5)
+    .Select(country => country.CountryName);
 ```
 
+### GetCountryEmojiFlag
 
+Gets the flag, as an emoji, for the specified short code. Windows shows the two letters of the code, because its fonts have no flag emoji.
 
+```csharp
+public string GetCountryEmojiFlag(string shortCode);
+```
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `shortCode` | String | The ISO 3166-1 two-letter code. |
+
+**Returns**
+
+The flag, as an emoji.
+
+**Example**
+
+```csharp
+Console.WriteLine(helper.GetCountryEmojiFlag("GH")); // 🇬🇭
+```
+
+### GetCurrencyCodesByCountryCode
+
+Gets the currencies of the country with the specified short code. Each `Currency` has a `Code` and a `Name`.
+
+```csharp
+public IEnumerable<Currency> GetCurrencyCodesByCountryCode(string shortCode);
+```
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `shortCode` | String | The ISO 3166-1 two-letter code, in capitals. |
+
+**Returns**
+
+The currencies of the country. Empty if there is no match.
+
+**Example**
+
+```csharp
+foreach (var currency in helper.GetCurrencyCodesByCountryCode("GH"))
+{
+    Console.WriteLine($"{currency.Code} {currency.Name}"); // GHS Ghanaian cedi
+}
+```
+
+### GetPhoneCodeByCountryShortCode
+
+Gets the phone code of the country with the specified short code, or `null` if there is no match.
+
+```csharp
+public string GetPhoneCodeByCountryShortCode(string shortCode);
+```
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `shortCode` | String | The ISO 3166-1 two-letter code, in capitals. |
+
+**Returns**
+
+The phone code, or `null` if there is no match.
+
+**Example**
+
+```csharp
+Console.WriteLine(helper.GetPhoneCodeByCountryShortCode("GH")); // +233
+```
+
+### GetRegionByCountryCode
+
+Gets the regions of the country with the specified short code. Throws `ArgumentNullException` if there is no country with that code.
+
+```csharp
+public List<Regions> GetRegionByCountryCode(string shortCode);
+```
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `shortCode` | String | The ISO 3166-1 two-letter code, in capitals. |
+
+**Returns**
+
+The regions of the country.
+
+**Exceptions**
+
+| Exception | When |
+| --- | --- |
+| `ArgumentNullException` | There is no country with the specified short code. |
+
+**Example**
+
+```csharp
+foreach (var region in helper.GetRegionByCountryCode("GH"))
+{
+    Console.WriteLine(region.Name);
+}
+```
+
+## CountryExtensions
+
+Provides a method to find a country's code from its name.
+
+### GetCountryCode
+
+Gets the short code of the country with the specified name, or `null` if there is no match. This method is on the `CountryExtensions` class. Upper and lower case are treated the same.
+
+```csharp
+public string GetCountryCode(string countryName);
+```
+
+**Parameters**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `countryName` | String | The name of the country, in upper or lower case. |
+
+**Returns**
+
+The ISO 3166-1 two-letter code, or `null` if there is no match.
+
+**Exceptions**
+
+| Exception | When |
+| --- | --- |
+| `ArgumentNullException` | `countryName` is `null`. |
+
+**Example**
+
+```csharp
+using var extensions = new CountryExtensions();
+
+Console.WriteLine(extensions.GetCountryCode("Ghana")); // GH
+```
+
+## Classes
+
+These are the objects the methods return.
+
+### Country
+
+Represents a country.
+
+| Property | Type | Description |
+| --- | --- | --- |
+| CountryFlag | String | The flag, as an emoji. |
+| CountryName | String | The name of the country. |
+| CountryShortCode | String | The ISO 3166-1 two-letter code. |
+| Currency | List&lt;Currency&gt; | The currencies the country uses. |
+| PhoneCode | String | The phone code, including the plus sign. |
+| Regions | List&lt;Regions&gt; | The regions of the country. |
+
+### Currency
+
+Represents a currency.
+
+| Property | Type | Description |
+| --- | --- | --- |
+| Code | String | The ISO 4217 currency code. |
+| Name | String | The name of the currency. |
+
+### Regions
+
+Represents a region of a country.
+
+| Property | Type | Description |
+| --- | --- | --- |
+| Name | String | The name of the region. |
+| ShortCode | String | The code of the region. It is `null` or empty if the region has none. |
