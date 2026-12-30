@@ -763,8 +763,8 @@
     "phoneCode": "+672",
     "currency": [
       {
-        "code": "null",
-        "name": "null"
+        "code": null,
+        "name": null
       }
     ],
 
@@ -2232,8 +2232,8 @@
     "phoneCode": "+47",
     "currency": [
       {
-        "code": " null",
-        "name": " null"
+        "code": "null",
+        "name": "null"
       }
     ],
     "regions": [
@@ -3030,7 +3030,7 @@
         "name": "Quebec",
         "shortCode": "QC"
       },
-      {bo
+      {
         "name": "Saskatchewan",
         "shortCode": "SK"
       },
@@ -4319,7 +4319,7 @@
         "name": "Lefkosia",
         "shortCode": "01"
       },
-      {ia
+      {
         "name": "Lemesos",
         "shortCode": "02"
       },
@@ -6295,8 +6295,8 @@
         "shortCode": "SD"
       },
       {
-        "name": "AUD",
-        "name": "Australian dollare": "SE"
+        "name": "Sud-Est",
+        "shortCode": "SE"
       }
     ]
   },
@@ -6306,8 +6306,8 @@
    "phoneCode": "+672",
    "currency": [
       {
-        "code": "null",
-        "name": " null"
+        "code": "AUD",
+        "name": "Australian dollar"
       }
     ],
     "regions": [
@@ -8170,8 +8170,8 @@
       {
         "name": "Tarawa"
       },
-      {KPW",
-        "name": "North Korean wonTeraina"
+      {
+        "name": "Teraina"
       }
     ]
   },
@@ -8181,8 +8181,8 @@
     "phoneCode": "+850",
     "currency": [
       {
-        "code": "null",
-        "name": "null"
+        "code": "KPW",
+        "name": "North Korean won"
       }
     ],
     "regions": [
@@ -9416,7 +9416,7 @@
     "phoneCode": "+853",
     "currency": [
       {
-        "code": "MOPNorth Macedonia
+        "code": "MOP",
         "name": "Macanese pataca"
       }
     ],
@@ -16674,7 +16674,7 @@
         "name": "Saramacca",
         "shortCode": "SA"
       },
-      {Eswatini
+      {
         "name": "Sipaliwini",
         "shortCode": "SI"
       },
@@ -16685,7 +16685,7 @@
     ]
   },
   {
-    "countryName": "Swaziland",
+    "countryName": "Eswatini",
     "countryShortCode": "SZ",
     "phoneCode": "+268",
     "currency": [
@@ -17649,7 +17649,7 @@
         "shortCode": "P"
       },
       {
-        "name": "NZDSavannes",
+        "name": "Savannes",
         "shortCode": "S"
       }
     ]
@@ -17878,7 +17878,7 @@
         "name": "Tozeur",
         "shortCode": "72"
       },
-      {ürkiye
+      {
         "name": "Tunis",
         "shortCode": "11"
       },
@@ -20207,8 +20207,8 @@
         "shortCode": "TAE"
       },
       {
-        "name": "ToS",
-        "name": "Venezuelan bolívar soberano
+        "name": "Torba",
+        "shortCode": "TOB"
       }
     ]
   },
@@ -20555,8 +20555,8 @@
         "shortCode": "TTA"
       },
       {
-        "name": "USD",
-        "name": "United States dollare": "VGD"
+        "name": "Virgin Gorda",
+        "shortCode": "VGD"
       }
     ]
   },
@@ -20566,8 +20566,8 @@
     "phoneCode":"+1340",
     "currency": [
       {
-        "code": "null",
-        "name": "null"
+        "code": "USD",
+        "name": "United States dollar"
       }
     ],
     "regions": [
