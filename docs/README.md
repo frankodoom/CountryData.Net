@@ -21,7 +21,7 @@ Integrating CountryData.Standard into your project is a straightforward process.
 In the Package Manager Console, execute the following command:
 
 ```shell
-Install-Package CountryData.Standard -Version 1.4.1
+Install-Package CountryData.Standard
 ```
 
 ###  Using .NET CLI
@@ -29,7 +29,7 @@ Install-Package CountryData.Standard -Version 1.4.1
 Alternatively, you can use the .NET CLI. Run the following command in your terminal:
 
 ```shell
-dotnet add package CountryData.Standard --version 1.4.1
+dotnet add package CountryData.Standard
 ```
 
 These commands will download and install the latest stable version of CountryData.Standard, allowing you to access a wealth of global country data right in your .NET applications.
