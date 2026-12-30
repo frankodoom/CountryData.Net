@@ -1,7 +1,6 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="Assets/banner-dark.png">
+<p align="center">
   <img src="Assets/banner.png" width="100%" alt="CountryData.Net: offline country and region data for .NET">
-</picture>
+</p>
 
 # CountryData.Net library for .NET
 
@@ -11,7 +10,7 @@
 
 | Package | Version | Downloads | Code coverage | License |
 | --- | --- | --- | --- | --- |
-| [CountryData.Standard](https://www.nuget.org/packages/CountryData.Standard) | [![NuGet version](https://img.shields.io/nuget/v/CountryData.Standard?label=nuget&labelColor=0D162B&color=1A56DB)](https://www.nuget.org/packages/CountryData.Standard) | [![NuGet downloads](https://img.shields.io/nuget/dt/CountryData.Standard?labelColor=0D162B&color=1A56DB)](https://www.nuget.org/packages/CountryData.Standard) | [![Code coverage](https://img.shields.io/codecov/c/github/frankodoom/CountryData.Net/development?labelColor=0D162B)](https://codecov.io/github/frankodoom/CountryData.Net) | [MIT](LICENSE) |
+| [CountryData.Standard](https://www.nuget.org/packages/CountryData.Standard) | [![NuGet version](https://img.shields.io/nuget/v/CountryData.Standard?label=nuget&labelColor=0D162B&color=0066FF)](https://www.nuget.org/packages/CountryData.Standard) | [![NuGet downloads](https://img.shields.io/nuget/dt/CountryData.Standard?labelColor=0D162B&color=0066FF)](https://www.nuget.org/packages/CountryData.Standard) | [![Code coverage](https://img.shields.io/codecov/c/github/frankodoom/CountryData.Net/development?labelColor=0D162B)](https://codecov.io/github/frankodoom/CountryData.Net) | [MIT](LICENSE) |
 
 - **Works offline.** The data ships inside the package. No HTTP calls, no API keys, no rate limits.
 - **Simple to use.** Create a `CountryHelper` and ask it for what you need.
@@ -81,23 +80,23 @@ Select a method to open its documentation.
 
 | Name | Description |
 | --- | --- |
-| [GetCountries()](docs/README.md#getcountries) | Gets the names of all countries. |
-| [GetCountryByCode(String)](docs/README.md#getcountrybycode) | Gets the country with the specified short code, or `null` if there is no match. |
-| [GetCountryByCurrencyCode(String)](docs/README.md#getcountrybycurrencycode) | Gets the countries that use the specified currency code. |
-| [GetCountryByPhoneCode(String)](docs/README.md#getcountrybyphonecode) | Gets the countries that use the specified phone code. |
-| [GetCountryData()](docs/README.md#getcountrydata) | Gets all data for every country. |
-| [GetCountryEmojiFlag(String)](docs/README.md#getcountryemojiflag) | Gets the flag, as an emoji, for the specified short code. |
-| [GetCurrencyCodesByCountryCode(String)](docs/README.md#getcurrencycodesbycountrycode) | Gets the currencies of the country with the specified short code. |
-| [GetPhoneCodeByCountryShortCode(String)](docs/README.md#getphonecodebycountryshortcode) | Gets the phone code of the country with the specified short code, or `null` if there is no match. |
-| [GetRegionByCountryCode(String)](docs/README.md#getregionbycountrycode) | Gets the regions of the country with the specified short code. |
+| [GetCountries()](docs/countryhelper/getcountries.md) | Gets the names of all countries. |
+| [GetCountryByCode(String)](docs/countryhelper/getcountrybycode.md) | Gets the country with the specified short code, or `null` if there is no match. |
+| [GetCountryByCurrencyCode(String)](docs/countryhelper/getcountrybycurrencycode.md) | Gets the countries that use the specified currency code. |
+| [GetCountryByPhoneCode(String)](docs/countryhelper/getcountrybyphonecode.md) | Gets the countries that use the specified phone code. |
+| [GetCountryData()](docs/countryhelper/getcountrydata.md) | Gets all data for every country. |
+| [GetCountryEmojiFlag(String)](docs/countryhelper/getcountryemojiflag.md) | Gets the flag, as an emoji, for the specified short code. |
+| [GetCurrencyCodesByCountryCode(String)](docs/countryhelper/getcurrencycodesbycountrycode.md) | Gets the currencies of the country with the specified short code. |
+| [GetPhoneCodeByCountryShortCode(String)](docs/countryhelper/getphonecodebycountryshortcode.md) | Gets the phone code of the country with the specified short code, or `null` if there is no match. |
+| [GetRegionByCountryCode(String)](docs/countryhelper/getregionbycountrycode.md) | Gets the regions of the country with the specified short code. |
 
 ### CountryExtensions
 
 | Name | Description |
 | --- | --- |
-| [GetCountryCode(String)](docs/README.md#getcountrycode) | Gets the short code of the country with the specified name, or `null` if there is no match. |
+| [GetCountryCode(String)](docs/countryextensions/getcountrycode.md) | Gets the short code of the country with the specified name, or `null` if there is no match. |
 
-The [documentation](docs/README.md) also describes the [`Country`](docs/README.md#country), [`Currency`](docs/README.md#currency) and [`Regions`](docs/README.md#regions) classes that these methods return.
+The [documentation](docs/README.md) also describes the [`Country`](docs/classes/country.md), [`Currency`](docs/classes/currency.md) and [`Regions`](docs/classes/regions.md) classes that these methods return.
 
 ## Examples
 
