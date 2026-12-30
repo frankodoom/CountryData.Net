@@ -3030,7 +3030,7 @@
         "name": "Quebec",
         "shortCode": "QC"
       },
-      {bo
+      {
         "name": "Saskatchewan",
         "shortCode": "SK"
       },
@@ -6295,8 +6295,8 @@
         "shortCode": "SD"
       },
       {
-        "name": "AUD",
-        "name": "Australian dollare": "SE"
+        "name": "Sud-Est",
+        "shortCode": "SE"
       }
     ]
   },
@@ -6306,8 +6306,8 @@
    "phoneCode": "+672",
    "currency": [
       {
-        "code": "null",
-        "name": " null"
+        "code": "AUD",
+        "name": "Australian dollar"
       }
     ],
     "regions": [
@@ -8170,8 +8170,8 @@
       {
         "name": "Tarawa"
       },
-      {KPW",
-        "name": "North Korean wonTeraina"
+      {
+        "name": "Teraina"
       }
     ]
   },
@@ -8181,8 +8181,8 @@
     "phoneCode": "+850",
     "currency": [
       {
-        "code": "null",
-        "name": "null"
+        "code": "KPW",
+        "name": "North Korean won"
       }
     ],
     "regions": [
@@ -16674,7 +16674,7 @@
         "name": "Saramacca",
         "shortCode": "SA"
       },
-      {Eswatini
+      {
         "name": "Sipaliwini",
         "shortCode": "SI"
       },
@@ -16685,7 +16685,7 @@
     ]
   },
   {
-    "countryName": "Swaziland",
+    "countryName": "Eswatini",
     "countryShortCode": "SZ",
     "phoneCode": "+268",
     "currency": [

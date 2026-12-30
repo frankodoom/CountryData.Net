@@ -164,7 +164,7 @@ public class CountryHelperTests
     /// <param name="expectedCountryShortCodes">The expected short codes of the countries associated with the currency code.</param>
     [Theory]
     [InlineData("AFN", new[] { "AF" })]
-    [InlineData("USD", new[] { "US", "BQ", "IO", "EC", "SV", "GU", "MH", "FM", "MP", "PW", "PA", "PR", "TL", "TC", "UM", "VG", "ZW" })]
+    [InlineData("USD", new[] { "US", "BQ", "IO", "EC", "SV", "GU", "MH", "FM", "MP", "PW", "PA", "PR", "TL", "TC", "UM", "VG", "VI", "ZW" })]
     public void GetCountryByCurrencyCode_WithValidCurrencyCode_ShouldReturnCorrectCountries(string currencyCode, string[] expectedCountryShortCodes)
     {
         // Act
